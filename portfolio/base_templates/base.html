@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Фируз Шаропов — Python-разработчик</title>
+    <meta name="description" content="Портфолио junior Python-разработчика: проекты, навыки и контакты.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+
+<header class="nav">
+    <a class="logo" href="#top">firuz.py</a>
+    <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</header>
+
+<main id="top">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="hero-text">
+            <p class="status"><span class="dot"></span>Ищу первую работу или стажировку</p>
+            <h1>Фируз Шаропов.<br>Пишу на Python и&nbsp;довожу задачи до&nbsp;конца.</h1>
+            <p class="lead">Привет! Меня зовут Фируз, я junior Python-разработчик. Мне 23 года, и у меня есть год опыта
+                работы в сфере бэкенд-разработки, создания Telegram-ботов и разработки скриптов для автоматизации. Я
+                пишу полноценные веб-сайты на фреймворке Django, умею уверенно работать с базами данных, а также
+                настраивать парсинг сайтов для сбора и структурирования нужной информации. Я быстро учусь, легко
+                осваиваю новые технологии и не боюсь читать техническую документацию для решения сложных задач.
+                Стремлюсь писать чистый, поддерживаемый код и готов к эффективной работе над проектами любой
+                сложности.</p>
+            <div class="actions">
+                <a class="btn primary" href="#contact">Написать мне</a>
+                <a class="btn" href="https://github.com/Firuz136" target="_blank" rel="noopener">Мой GitHub</a>
+                <a class="btn" href="{% static 'portfolio/Firuz_Sharopov_Portfolio-v4.pdf' %}" download>Скачать резюме</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="photo">
+                <!-- Замените photo.jpg на своё фото (квадратное или 4:5) -->
+                <img src="{% static 'media/photo/ffprogrammer.jpg' %}"
+                     alt="Фото Фируза Шаропова" onerror="this.style.display='none'">
+                <span class="photo-fallback">ФШ</span>
+            </div>
+            <pre class="code" aria-label="Краткая информация в виде кода"><code><span class="k">class</span> <span
+                    class="f">Developer</span>:
+    name    = <span class="s">"Фируз"</span>
+    age     = <span class="s">23</span>
+    lang    = <span class="s">"Python"</span>
+    level   = <span class="s">"junior"</span>
+    open_to = [<span class="s">"работа"</span>, <span class="s">"стажировка"</span>]</code></pre>
+        </div>
+    </section>
+
+    <!-- ОБО МНЕ -->
+    <section id="about" class="block">
+        <h2>Обо мне</h2>
+        <div class="about-grid">
+            <p>Меня зовут Фируз, мне 23 года. У меня высшее образование по специальности «Автоматизация технологических
+                процессов и производств» в СибГИУ, поэтому привык к инженерному подходу: разбирать задачу на части и
+                искать причину, а не только симптом.</p>
+            <p>Python изучаю и применяю на практике уже год, прошёл обучение на курсе Proweb. Ищу команду, где смогу
+                расти рядом с опытными разработчиками и приносить пользу с первых недель.</p>
+        </div>
+        <ul class="facts">
+            <li><strong>School 21</strong>Практика</li>
+            <li><strong>1 год</strong> опыта разработки</li>
+            <li><strong>Proweb</strong> курс по Python</li>
+            <li><strong>СибГИУ</strong> автоматизация и производство</li>
+        </ul>
+    </section>
+
+    <!-- НАВЫКИ -->
+    <section id="skills" class="block">
+        <h2>Навыки</h2>
+        <div class="skills">
+            <div>
+                <h3>Язык и фреймворки</h3>
+                <p class="tags"><span>Python 3</span><span>Django</span><span>Flask</span><span>FastAPI</span><span>aiogram</span><span>TelegramBotApi</span>
+                </p>
+            </div>
+            <div>
+                <h3>Данные</h3>
+                <p class="tags"><span>PostgreSQL</span><span>SQLite</span><span>SQL</span>
+            </div>
+            <div>
+                <h3>Инструменты</h3>
+                <p class="tags">
+                    <span>Git</span><span>GitHub</span><span>Docker</span><span>Linux</span><span>pytest</span></p>
+            </div>
+            <div>
+                <h3>Веб</h3>
+                <p class="tags"><span>HTML</span><span>CSS</span><span>REST API</span><span>JSON</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОЕКТЫ -->
+    <section id="projects" class="block">
+        <h2>Проекты</h2>
+        <div class="projects">
+
+            <article class="project">
+                <h3>NewsSport Новостной сайт на Django</h3>
+                <p>NewsSport — новостной спортивный веб-сайт с четким разделением прав доступа для читателей и
+                    администратора.</p>
+                <p class="tags">
+                <p class="tags"><span>Python</span><span>Django</span><span>SQLite</span><span>HTML/CSS</span></p>
+                <div class="links">
+                    <a href="https://github.com/Firuz136/newssport-django" target="_blank" rel="noopener">Код на
+                        GitHub</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <h3>Парсинг магазина Texnomart</h3>
+                <p>Парсер интернет-магазина Texnomart на Python для автоматического сбора каталога товаров: названий,
+                    категорий и ссылок на изображения с сохранением структурированных данных.</p>
+                <p class="tags"><span>python</span><span>PostgreSQL</span><span>beautifulsoup</span></p>
+                <div class="links">
+                    <a href="https://github.com/Firuz136/texnomart-parser" target="_blank" rel="noopener">Код на
+                        GitHub</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <h3>Информационный телеграм бот Multi-info</h3>
+                <p>Информационный Telegram-бот для поиска статей в Википедии, справки по странам мира и актуального
+                    прогноза погоды с сохранением истории в SQLite.</p>
+                <p class="tags">
+                    <span>Python</span><span>pyTelegramBotAPI</span><span>SQLite</span><span>OpenWeather API</span><span>Wikipedia API</span>
+                </p>
+                <div class="links">
+                    <a href="https://github.com/Firuz136/information_tgbot" target="_blank" rel="noopener">Код на
+                        GitHub</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <h3>Переводчик телеграм бот Cool-translate</h3>
+                <p>Многоязычный Telegram-бот для перевода текста с регистрацией пользователей по номеру телефона,
+                    резервным API и сохранением истории в SQLite.</p>
+                <p class="tags">
+                    <span>Python</span><span>pyTelegramBotAPI</span><span>SQLite</span><span>deep-translator</span></p>
+                <div class="links"><a href="https://github.com/Firuz136/tgbot_translate" target="_blank" rel="noopener">Код
+                    на GitHub</a>
+                </div>
+            </article>
+
+            <article class="project">
+                <h3>Новостной сайт CoolTube (аналог Ютуба)</h3>
+                <p>Новостной спортивный веб-сайт на Django с реляционной базой данных, фильтрацией новостей по
+                    категориям и встроенной админ-панелью для управления контентом.</p>
+                <p class="tags">
+                    <span>Python</span><span>Django</span><span>SQLite</span></p>
+                <div class="links"><a href="https://github.com/Firuz136/django_cool_tube-" target="_blank" rel="noopener">Код
+                    на GitHub</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ОПЫТ И ОБРАЗОВАНИЕ -->
+    <section class="block">
+        <h2>Путь</h2>
+        <ol class="timeline">
+            <li>
+                <time>Курс</time>
+                <div><h3>School 21</h3>
+                    <p>В данное время обучаюс в School 21 </p></div>
+            </li>
+            <li>
+                <time>Опыт</time>
+                <div><h3>Разработка на Python, 1 год</h3>
+                    <p>Личные проекты, боты и скрипты для автоматизации.</p></div>
+            </li>
+            <li>
+                <time>Курс</time>
+                <div><h3>Proweb</h3>
+                    <p>Обучение Python-разработке: основы языка, веб и базы данных.</p></div>
+            </li>
+            <li>
+                <time>Образование</time>
+                <div><h3>СибГИУ</h3>
+                    <p>Специальность «Автоматизация технологических процессов и производств».</p></div>
+            </li>
+        </ol>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact" class="block contact">
+        <h2>Давайте свяжемся</h2>
+        <p class="lead">Быстрее всего отвечаю в Telegram. Пишите по вакансии, стажировке или заказу.</p>
+
+        <div class="contact-list">
+            <!-- Замените номер: для ссылок используйте формат без плюса и пробелов -->
+            <a class="contact-item" href="tel:+9985002485620">
+                <span>Телефон</span><strong>+998 50 024 85 20</strong>
+            </a>
+            <a class="contact-item" href="https://t.me/Firuz_sharopov" target="_blank" rel="noopener">
+                <span>Telegram</span><strong>@Firuz_Sharopov</strong>
+            </a>
+            <a class="contact-item" href="https://wa.me/79960399337" target="_blank" rel="noopener">
+                <span>WhatsApp</span><strong>+7 996 039 93-37</strong>
+            </a>
+            <a class="contact-item" href="https://github.com/Firuz136" target="_blank" rel="noopener">
+                <span>GitHub</span><strong>github.com/Firuz136</strong>
+            </a>
+            <a class="contact-item" href="https://360.yandex.ru/mail/Scrip5777@yandex.ru">
+                <span>Почта</span><strong>Scrip5777@yandex.ru</strong>
+            </a>
+            <a class="contact-item" href="https://tashkent.hh.uz/resume/bdf417b7ff10f91b4c0039ed1f78794a594e5a"
+               target="_blank" rel="noopener">
+                <span>hh.uz</span><strong>hh.uz/Firuz Sharopov</strong>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Фируз Шаропов. Сайт сделан на фреймворке Django.</p>
+</footer>
+
+</body>
+</html>

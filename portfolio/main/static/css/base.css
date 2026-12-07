@@ -1,0 +1,164 @@
+/* ---------- Цвета (меняйте здесь) ---------- */
+:root {
+  --bg: #0d1520;
+  --surface: #162231;
+  --ink: #eef2f7;
+  --muted: #9aa8ba;
+  --line: #243449;
+  --blue: #8ab4f8;
+  --yellow: #ffd43b;    /* жёлтый Python */
+  --code-bg: #08101a;
+  --code-text: #d9e2ee;
+  --code-key: #8ab4f8;
+  --code-str: #ffd43b;
+  --code-fn: #7ee0a8;
+  color-scheme: dark;
+}
+
+/* ---------- Основа ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 17px;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0 0 1rem; }
+
+/* ---------- Шапка ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(20px, 5vw, 64px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-family: "JetBrains Mono", monospace; font-weight: 500; text-decoration: none; }
+.nav nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+.nav nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.nav nav a:hover { color: var(--ink); }
+
+/* ---------- Общие блоки ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+.block { padding: clamp(56px, 9vw, 96px) 0 0; }
+.block > h2 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); margin-bottom: 28px; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+
+/* ---------- Главный экран ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 72px);
+  align-items: center; padding-top: clamp(40px, 8vw, 88px);
+}
+.status {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); font-size: 0.9rem; color: var(--muted);
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; margin: 20px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+  border: 1.5px solid var(--line); background: var(--surface);
+  transition: transform .15s, border-color .15s;
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--blue); }
+.btn.primary { background: var(--yellow); border-color: var(--yellow); color: #14202e; }
+
+/* Фото и код */
+.hero-visual { position: relative; display: grid; gap: 18px; justify-items: center; }
+.photo {
+  position: relative; width: min(280px, 70vw); aspect-ratio: 1; border-radius: 28px; overflow: hidden;
+  background: #2b5c8a; box-shadow: 10px 10px 0 var(--yellow);
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.photo-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 4rem; font-weight: 800; color: #fff;
+}
+.code {
+  width: 100%; margin: 12px 0 0; padding: 20px 22px; border-radius: 14px;
+  background: var(--code-bg); color: var(--code-text);
+  font-family: "JetBrains Mono", monospace; font-size: 0.86rem; line-height: 1.7; overflow-x: auto;
+}
+.code .k { color: var(--code-key); }
+.code .s { color: var(--code-str); }
+.code .f { color: var(--code-fn); }
+
+/* ---------- Обо мне ---------- */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; color: var(--muted); }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; margin: 24px 0 0; }
+.facts li {
+  padding: 18px 20px; border-left: 4px solid var(--yellow); background: var(--surface); border-radius: 0 12px 12px 0;
+  color: var(--muted); font-size: 0.95rem;
+}
+.facts strong { display: block; font-size: 1.5rem; color: var(--ink); }
+
+/* ---------- Навыки ---------- */
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+.skills h3 { font-size: 1rem; margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.tags span {
+  padding: 5px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+}
+
+/* ---------- Проекты ---------- */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.project {
+  display: flex; flex-direction: column; padding: 24px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line);
+  transition: border-color .2s;
+}
+.project:hover { border-color: var(--blue); }
+.project h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.project p { color: var(--muted); font-size: 0.97rem; }
+.project .tags { margin-bottom: 20px; }
+.links { display: flex; gap: 18px; margin-top: auto; }
+.links a { font-weight: 700; font-size: 0.93rem; color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ---------- Путь ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 0 0 28px 24px; position: relative; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--yellow); border: 2px solid var(--bg);
+}
+.timeline time { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--muted); padding-top: 3px; }
+.timeline h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.timeline p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+/* ---------- Контакты ---------- */
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 28px; }
+.contact-item {
+  display: flex; flex-direction: column; gap: 2px; padding: 18px 22px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); text-decoration: none;
+  transition: transform .15s, border-color .15s;
+}
+.contact-item:hover { transform: translateY(-3px); border-color: var(--yellow); }
+.contact-item span { font-size: 0.85rem; color: var(--muted); }
+.contact-item strong { font-size: 1.02rem; overflow-wrap: anywhere; }
+
+footer { margin-top: 96px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+footer p { margin: 0; }
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; }
+  .about-grid, .skills, .facts { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .nav nav a:nth-child(-n+2) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
